@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard – Admin Asgar Barber</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css">
+  <link rel="stylesheet" href="css/admin.css?v=20261205e">
+  <!-- Data bersama + cek sesi: hanya role admin yang boleh masuk (FR-21) -->
+  <script src="../assets/js/data.js?v=20261205e"></script>
+  <script src="../assets/js/auth.js?v=20261205e"></script>
+  <script>AB.adminGate = AB.auth.guard('admin', '../login.html');</script>
+</head>
+<body class="hold-transition sidebar-mini layout-fixed ab-admin" data-page="dashboard">
+<div class="wrapper">
+  <!-- Navbar + sidebar diisi oleh js/layout.js -->
+  <div id="ab-layout-top"></div>
+
+  <div class="content-wrapper">
+    <div class="content-header">
+      <div class="container-fluid d-flex flex-wrap align-items-end justify-content-between" style="gap:16px">
+        <div>
+          <h1>Dashboard</h1>
+          <p class="ab-page-sub">Ringkasan operasional Asgar Barber hari ini.</p>
+        </div>
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
+        </ol>
+      </div>
+    </div>
+
+    <section class="content">
+      <div class="container-fluid">
+
+        <!-- 4 kotak statistik (small-box AdminLTE) -->
+        <div class="row">
+          <div class="col-xl-3 col-md-6">
+            <div class="small-box bg-ab-lime">
+              <div class="inner">
+                <span class="ab-stat-overline">Hari ini</span>
+                <h3 id="stat-booking">0</h3>
+                <p>Booking Hari Ini</p>
+              </div>
+              <div class="icon"><i class="fas fa-calendar-check"></i></div>
+              <a href="booking.html" class="small-box-footer">Lihat booking <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+          <div class="col-xl-3 col-md-6">
+            <div class="small-box bg-ab-purple">
+              <div class="inner">
+                <span class="ab-stat-overline" id="stat-bulan">Bulan ini</span>
+                <h3 id="stat-pendapatan">Rp 0</h3>
+                <p>Pendapatan Bulan Ini</p>
+              </div>
+              <div class="icon"><i class="fas fa-wallet"></i></div>
+              <a href="transaksi.html" class="small-box-footer">Lihat transaksi <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+          <div class="col-xl-3 col-md-6">
+            <div class="small-box bg-ab-gold">
+              <div class="inner">
+                <span class="ab-stat-overline">Terdaftar</span>
+                <h3 id="stat-pelanggan">0</h3>
+                <p>Total Pelanggan</p>
+              </div>
+              <div class="icon"><i class="fas fa-users"></i></div>
+              <a href="pelanggan.html" class="small-box-footer">Lihat pelanggan <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+          <div class="col-xl-3 col-md-6">
+            <div class="small-box bg-ab-cream">
+              <div class="inner">
+                <span class="ab-stat-overline">Status aktif</span>
+                <h3 id="stat-layanan">0</h3>
+                <p>Layanan Aktif</p>
+              </div>
+              <div class="icon"><i class="fas fa-cut"></i></div>
+              <a href="layanan.html" class="small-box-footer">Kelola layanan <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <!-- Kolom kiri: grafik + booking terbaru -->
+          <div class="col-lg-8">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Pendapatan 7 Hari Terakhir</h2>
+                  <span class="ab-cell-sub" style="font-size:14px;line-height:20px">Total lunas: <b id="chart-total" style="color:var(--ab-text)">Rp 0</b></span>
+                </div>
+                <div class="card-tools ab-legend">
+                  <span><i style="background:#A98BF5"></i>Layanan</span>
+                  <span><i style="background:#E9C27A"></i>Produk</span>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="ab-chart-wrap"><canvas id="chart-pendapatan" aria-label="Grafik pendapatan 7 hari terakhir, layanan dan produk" role="img"></canvas></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Booking Terbaru</h2>
+                <div class="card-tools">
+                  <a href="booking.html" class="btn btn-sm btn-secondary">Lihat Semua <i class="fas fa-arrow-right"></i></a>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="table-responsive">
+                  <table class="table table-hover">
+                    <thead>
+                      <tr><th scope="col">Kode</th><th scope="col">Nama</th><th scope="col">Layanan</th><th scope="col">Jadwal</th><th scope="col">Status</th></tr>
+                    </thead>
+                    <tbody id="latest-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kolom kanan: perlu dikonfirmasi + jadwal hari ini -->
+          <div class="col-lg-4">
+            <div class="card ab-card-konfirmasi">
+              <div class="card-header">
+                <h2 class="card-title">Perlu Dikonfirmasi</h2>
+                <div class="card-tools"><span class="ab-badge badge-menunggu" id="konfirmasi-count">0 menunggu</span></div>
+              </div>
+              <div class="card-body">
+                <div class="d-flex mb-3" style="gap:8px">
+                  <a href="booking.html?status=Menunggu" class="btn btn-sm btn-secondary flex-fill">Booking <b id="konfirmasi-booking">0</b></a>
+                  <a href="pesanan.html?status=Menunggu" class="btn btn-sm btn-secondary flex-fill">Pesanan <b id="konfirmasi-pesanan">0</b></a>
+                </div>
+                <ul class="ab-schedule" id="konfirmasi-list"></ul>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Jadwal Hari Ini</h2>
+                <div class="card-tools"><span class="ab-badge badge-kategori" id="jadwal-count">0 booking</span></div>
+              </div>
+              <div class="card-body">
+                <ul class="ab-schedule" id="jadwal-list"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <div id="ab-layout-footer"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@2.9.4/dist/Chart.min.js"></script>
+<script src="js/layout.js?v=20261205e"></script>
+<script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
+<script src="../assets/js/rules.js?v=20261205e"></script>
+<script src="js/admin.js?v=20261205e"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking Saya — Asgar Barber</title>
+  <meta name="description" content="Pantau status booking dan pesanan produk Asgar Barber.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23C8F04A'/%3E%3Cg fill='none' stroke='%2311130F' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='12' cy='25' r='3.5'/%3E%3Ccircle cx='24' cy='25' r='3.5'/%3E%3Cpath d='M14.6 22.4 25 9M21.4 22.4 11 9'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tw-config.js?v=20261205d"></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261205d">
+</head>
+<body data-page="booking-saya" class="bg-base font-sans text-ink antialiased">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-lime focus:px-5 focus:py-3 focus:text-on-lime">Lewati ke konten</a>
+  <div id="site-header"></div>
+
+  <main id="main" class="pt-20">
+    <section class="py-12 md:py-16" aria-labelledby="page-title">
+      <div class="container-ab">
+        <h1 id="page-title" class="text-h2 md:text-h1">Booking saya</h1>
+        <p class="mt-4 max-w-2xl text-body-lg text-ink-2">Pantau status booking dan pesanan produkmu. Status berubah otomatis saat admin memprosesnya.</p>
+
+        <!-- Akun Admin: kelola dari panel admin (main.js initBookingSaya) -->
+        <div id="saya-admin-note" class="mt-10 hidden max-w-2xl rounded-md border border-line bg-surface p-6 sm:p-8" role="status">
+          <h2 class="text-h4">Halaman ini untuk akun User.</h2>
+          <p class="mt-3 text-body text-ink-2">Kamu sedang masuk sebagai Admin. Booking dan pesanan pelanggan dikelola dari panel admin.</p>
+          <a href="admin/index.html" class="btn btn-primary mt-6">Buka panel admin</a>
+        </div>
+
+        <div id="saya-area">
+          <div id="saya-flash" class="hidden" role="status" aria-live="polite"></div>
+
+          <!-- Booking aktif terdekat -->
+          <div id="saya-next" class="mt-10 hidden rounded-md border border-line-strong bg-surface p-6 sm:p-8"></div>
+
+          <!-- Alur setelah booking -->
+          <section class="mt-10" aria-labelledby="alur-title">
+            <h2 id="alur-title" class="text-h4">Alur setelah booking</h2>
+            <ol class="mt-5 grid gap-x-8 gap-y-6 border-t border-line pt-6 sm:grid-cols-2 lg:grid-cols-4">
+              <li>
+                <span class="text-caption font-semibold text-warning">1 · Menunggu</span>
+                <p class="mt-2 text-body-sm text-ink-2">Admin mengecek jadwal stylist atau stok produk. Selama masih Menunggu, kamu bisa membatalkannya.</p>
+              </li>
+              <li>
+                <span class="text-caption font-semibold text-info">2 · Dikonfirmasi / Diproses</span>
+                <p class="mt-2 text-body-sm text-ink-2">Jadwal sudah pasti atau pesanan sedang disiapkan. Datang 10 menit lebih awal.</p>
+              </li>
+              <li>
+                <span class="text-caption font-semibold text-ink">3 · Datang ke outlet</span>
+                <p class="mt-2 text-body-sm text-ink-2">Sebutkan kode booking atau kode pesanan di kasir. Bayar dengan Tunai, QRIS, atau Debit.</p>
+              </li>
+              <li>
+                <span class="text-caption font-semibold text-success">4 · Selesai</span>
+                <p class="mt-2 text-body-sm text-ink-2">Admin menandai Selesai dan transaksi tercatat. Kamu bisa booking lagi kapan saja.</p>
+              </li>
+            </ol>
+          </section>
+
+          <section class="mt-12" aria-labelledby="booking-title">
+            <div class="flex items-end justify-between gap-4">
+              <h2 id="booking-title" class="text-h3">Booking Layanan</h2>
+              <span id="saya-booking-count" class="text-body-sm text-ink-2"></span>
+            </div>
+            <div id="saya-booking" class="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3" aria-live="polite"></div>
+          </section>
+
+          <section id="pesanan" class="mt-12 scroll-mt-28" aria-labelledby="pesanan-title">
+            <div class="flex items-end justify-between gap-4">
+              <h2 id="pesanan-title" class="text-h3">Pesanan Produk</h2>
+              <span id="saya-pesanan-count" class="text-body-sm text-ink-2"></span>
+            </div>
+            <div id="saya-pesanan" class="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3" aria-live="polite"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Konfirmasi batal -->
+  <dialog id="batal-dialog" class="w-[calc(100%-32px)] max-w-md rounded-md border border-line bg-surface p-0 text-ink shadow-modal" aria-labelledby="batal-title">
+    <div class="p-6 sm:p-8">
+      <h2 id="batal-title" class="flex items-center gap-3 text-h4"><i class="fa-solid fa-triangle-exclamation text-warning" aria-hidden="true"></i>Batalkan?</h2>
+      <p id="batal-text" class="mt-3 text-body text-ink-2"></p>
+      <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+        <button type="button" class="btn btn-secondary flex-1" data-batal-tutup>Tidak</button>
+        <button type="button" class="btn btn-primary flex-1" data-batal-ok>Ya, batalkan</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/data.js?v=20261205d"></script>
+  <script src="assets/js/auth.js?v=20261205d"></script>
+  <script src="assets/js/rules.js?v=20261205d"></script>
+  <script src="assets/js/main.js?v=20261205d"></script>
+</body>
+</html>

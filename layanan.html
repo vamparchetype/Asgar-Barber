@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Layanan &amp; Produk — Asgar Barber</title>
+  <meta name="description" content="Daftar layanan salon, barbershop, dan produk perawatan rambut Asgar Barber beserta harga.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23C8F04A'/%3E%3Cg fill='none' stroke='%2311130F' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='12' cy='25' r='3.5'/%3E%3Ccircle cx='24' cy='25' r='3.5'/%3E%3Cpath d='M14.6 22.4 25 9M21.4 22.4 11 9'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tw-config.js?v=20261205d"></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261205d">
+</head>
+<body data-page="layanan" class="bg-base font-sans text-ink antialiased">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-lime focus:px-5 focus:py-3 focus:text-on-lime">Lewati ke konten</a>
+  <div id="site-header"></div>
+
+  <main id="main" class="pt-20">
+    <!-- Header halaman -->
+    <section class="pt-12 md:pt-16" aria-labelledby="page-title">
+      <div class="container-ab">
+        <h1 id="page-title" class="max-w-3xl text-h2 md:text-h1">Layanan dan produk</h1>
+        <p class="mt-4 max-w-2xl text-body-lg text-ink-2">Booking layanan salon atau barbershop langsung dari kartunya. Produk perawatan dipesan di sini, lalu diambil dan dibayar di outlet.</p>
+      </div>
+    </section>
+
+    <!-- Banner promo (FR-06) -->
+    <section class="pt-10" aria-label="Promo">
+      <div class="container-ab">
+        <div class="flex flex-col gap-5 rounded-md border border-line bg-surface p-6 sm:px-8 md:flex-row md:items-center md:justify-between">
+          <div>
+            <p class="text-body-sm font-medium text-gold">Promo Desember</p>
+            <h2 class="mt-1 text-h4 text-ink sm:text-h3">Diskon 20% paket Potong + Creambath</h2>
+            <p class="mt-1 text-body-sm text-ink-2">Berlaku Senin–Kamis sampai 31 Desember 2026. Sebutkan kode promo saat booking.</p>
+          </div>
+          <a href="booking.html?layanan=LYN-003&amp;promo=1" class="btn btn-secondary self-start md:self-auto">Pakai promo</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter + grid kartu (FR-03, FR-04) -->
+    <section class="py-12 md:py-16" aria-labelledby="katalog-title">
+      <div class="container-ab">
+        <h2 id="katalog-title" class="sr-only">Katalog layanan dan produk</h2>
+        <div class="flex flex-col justify-between gap-4 md:flex-row md:items-center">
+          <div class="flex flex-wrap gap-3" role="group" aria-label="Filter kategori">
+            <button type="button" class="chip" data-filter="Semua" aria-pressed="true">Semua</button>
+            <button type="button" class="chip" data-filter="Salon" aria-pressed="false">Salon</button>
+            <button type="button" class="chip" data-filter="Barbershop" aria-pressed="false">Barbershop</button>
+            <button type="button" class="chip" data-filter="Produk" aria-pressed="false">Produk</button>
+          </div>
+          <p id="katalog-count" class="text-body-sm text-ink-2" aria-live="polite"></p>
+        </div>
+        <div id="katalog-grid" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+    </section>
+
+    <!-- Video profil (FR-05) -->
+    <section class="pb-16 md:pb-24" aria-labelledby="video-title">
+      <div class="container-ab">
+      <div class="grid items-center gap-10 border-t border-line pt-16 lg:grid-cols-[1.3fr_1fr] lg:gap-14">
+        <div class="overflow-hidden rounded-md bg-elevated">
+          <video class="aspect-video w-full object-cover" controls preload="metadata" playsinline poster="assets/img/video-poster.jpg" aria-describedby="video-desc">
+            <source src="assets/video/profil.mp4" type="video/mp4">
+            Browser kamu tidak mendukung pemutar video.
+          </video>
+        </div>
+        <div>
+          <h2 id="video-title" class="text-h3 sm:text-h2">Video profil</h2>
+          <p id="video-desc" class="mt-4 text-body text-ink-2">Lihat bagaimana barber kami membentuk garis rambut dengan clipper presisi. Setiap potongan diawali konsultasi singkat supaya hasilnya cocok dengan bentuk wajah dan gaya harianmu.</p>
+          <ul class="mt-6 list-disc space-y-2 pl-5 text-body-sm text-ink-2 marker:text-ink-3">
+            <li>Konsultasi gaya gratis sebelum mulai</li>
+            <li>Alat disterilkan setiap pergantian pelanggan</li>
+            <li>Tips perawatan di rumah setelah selesai</li>
+          </ul>
+          <a href="booking.html" class="btn btn-primary mt-8">Booking jadwal</a>
+        </div>
+      </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dialog pesan produk (wajib login sebagai User) -->
+  <dialog id="pesan-dialog" class="w-[calc(100%-32px)] max-w-lg rounded-md border border-line bg-surface p-0 text-ink shadow-modal" aria-labelledby="pesan-title">
+    <div class="p-6 sm:p-8">
+      <div class="flex items-start justify-between gap-4">
+        <h2 id="pesan-title" class="text-h3">Pesan produk</h2>
+        <button type="button" class="btn-icon" data-close-pesan aria-label="Tutup"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      </div>
+
+      <div id="pesan-form-view">
+        <form id="pesan-form" novalidate>
+          <div class="mt-5 flex items-center gap-4">
+            <img id="pesan-img" class="h-20 w-20 flex-none rounded-md bg-elevated object-cover" alt="" width="80" height="80">
+            <div>
+              <p id="pesan-nama" class="text-h4 text-ink"></p>
+              <p class="mt-1 text-body-sm text-ink-2"><span id="pesan-harga"></span> · <span id="pesan-stok"></span></p>
+            </div>
+          </div>
+
+          <div class="mt-6 grid gap-5 sm:grid-cols-[140px_minmax(0,1fr)]">
+            <div>
+              <label for="pesan-jumlah" class="label">Jumlah <span class="text-danger" aria-hidden="true">*</span></label>
+              <input id="pesan-jumlah" type="number" min="1" step="1" class="input" inputmode="numeric" aria-describedby="err-pesan-jumlah">
+              <p id="err-pesan-jumlah" class="field-error hidden"></p>
+            </div>
+            <div id="pesan-hp-group" class="hidden">
+              <label for="pesan-no_hp" class="label">No. HP <span class="text-danger" aria-hidden="true">*</span></label>
+              <input id="pesan-no_hp" type="tel" class="input" inputmode="numeric" autocomplete="tel" placeholder="08xxxxxxxxxx" maxlength="15" aria-describedby="err-pesan-no_hp">
+              <p id="err-pesan-no_hp" class="field-error hidden"></p>
+            </div>
+          </div>
+
+          <div class="mt-5">
+            <label for="pesan-catatan" class="label">Catatan <span class="font-normal text-ink-3">(opsional)</span></label>
+            <textarea id="pesan-catatan" class="input" rows="2" maxlength="200" placeholder="Contoh: tolong sisihkan untuk diambil sore"></textarea>
+          </div>
+
+          <p id="pesan-data-diri" class="mt-5 text-body-sm text-ink-2"></p>
+          <div class="mt-4 flex items-end justify-between rounded-md bg-elevated p-4">
+            <span class="text-body-sm text-ink-2">Total</span>
+            <span id="pesan-total" class="text-h3 text-ink">Rp 0</span>
+          </div>
+          <p class="mt-3 text-caption text-ink-3">Ambil dan bayar di outlet (Tunai, QRIS, atau Debit).</p>
+
+          <div id="pesan-error" class="mt-5 hidden items-center gap-3 rounded-md border border-danger/40 bg-danger/10 px-4 py-3 text-body-sm text-danger [&:not(.hidden)]:flex" role="alert">
+            <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i><span></span>
+          </div>
+
+          <div class="mt-6 flex flex-col-reverse gap-3 sm:flex-row">
+            <button type="button" class="btn btn-secondary flex-1" data-close-pesan>Batal</button>
+            <button type="submit" class="btn btn-primary flex-1">Kirim Pesanan <i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+          </div>
+        </form>
+      </div>
+
+      <div id="pesan-success-view" class="hidden">
+        <div class="mt-4 flex flex-col items-center text-center">
+          <span class="grid h-12 w-12 place-items-center rounded-full border border-success/40 text-xl text-success" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+          <p class="mt-4 text-h3">Pesanan terkirim</p>
+          <p class="mt-2 text-body-sm text-ink-2">Ambil dan bayar di outlet setelah admin memproses pesananmu. Sebutkan kode ini di kasir:</p>
+          <p id="pesan-kode" class="mt-4 rounded-sm border border-line-strong px-6 py-2 text-h3 tracking-wider text-ink">PSN-0000</p>
+        </div>
+        <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+          <button type="button" class="btn btn-secondary flex-1" data-close-pesan>Tutup</button>
+          <a href="booking-saya.html#pesanan" class="btn btn-primary flex-1">Lihat Pesanan Saya</a>
+        </div>
+      </div>
+
+      <div id="pesan-admin-view" class="hidden">
+        <p class="mt-4 text-h4">Pemesanan hanya untuk akun User.</p>
+        <p class="mt-3 text-body text-ink-2">Kamu sedang masuk sebagai Admin. Keluar lalu masuk dengan akun User untuk memesan produk.</p>
+        <button type="button" class="btn btn-primary mt-6 w-full" data-close-pesan>Tutup</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/data.js?v=20261205d"></script>
+  <script src="assets/js/auth.js?v=20261205d"></script>
+  <script src="assets/js/rules.js?v=20261205d"></script>
+  <script src="assets/js/main.js?v=20261205d"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data Booking – Admin Asgar Barber</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css">
+  <link rel="stylesheet" href="css/admin.css?v=20261205e">
+  <!-- Data bersama + cek sesi: hanya role admin yang boleh masuk (FR-21) -->
+  <script src="../assets/js/data.js?v=20261205e"></script>
+  <script src="../assets/js/auth.js?v=20261205e"></script>
+  <script>AB.adminGate = AB.auth.guard('admin', '../login.html');</script>
+</head>
+<body class="hold-transition sidebar-mini layout-fixed ab-admin" data-page="booking">
+<div class="wrapper">
+  <!-- Navbar + sidebar diisi oleh js/layout.js -->
+  <div id="ab-layout-top"></div>
+
+  <div class="content-wrapper">
+    <div class="content-header">
+      <div class="container-fluid d-flex flex-wrap align-items-end justify-content-between" style="gap:16px">
+        <div>
+          <h1>Data Booking</h1>
+          <p class="ab-page-sub">Semua booking dari situs. Ubah status langsung dari kolom Status, atau tambah booking walk-in.</p>
+        </div>
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+          <li class="breadcrumb-item">Operasional</li>
+          <li class="breadcrumb-item active" aria-current="page">Booking</li>
+        </ol>
+      </div>
+    </div>
+
+    <section class="content">
+      <div class="container-fluid">
+        <!-- Tabel list dengan pencarian langsung + filter (FR-28, FR-32, FR-33) -->
+        <div class="card">
+          <div class="card-header">
+            <button type="button" class="btn btn-primary" id="btn-tambah"><i class="fas fa-plus"></i> Tambah Booking</button>
+            <div class="card-tools d-flex flex-wrap align-items-center" style="gap:12px">
+              <div class="ab-search">
+                <i class="fas fa-search" aria-hidden="true"></i>
+                <label for="crud-search" class="sr-only">Cari booking</label>
+                <input type="search" id="crud-search" class="form-control" placeholder="Cari kode, nama, layanan, atau stylist…" autocomplete="off">
+              </div>
+              <label for="filter-status" class="sr-only">Filter status</label>
+              <select id="filter-status" class="form-control ab-filter"><option value="">Semua status</option><option value="Menunggu">Menunggu</option><option value="Dikonfirmasi">Dikonfirmasi</option><option value="Selesai">Selesai</option><option value="Dibatalkan">Dibatalkan</option></select>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table table-hover">
+                <thead><tr><th scope="col">Kode</th><th scope="col">Pelanggan</th><th scope="col">Layanan</th><th scope="col">Stylist</th><th scope="col">Tanggal</th><th scope="col">Jam</th><th scope="col">Status</th><th scope="col" class="text-right">Aksi</th></tr></thead>
+                <tbody id="crud-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card-footer"><span class="ab-count" id="crud-count" aria-live="polite"></span></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="ab-layout-footer"></div>
+</div>
+
+<!-- Modal form Tambah/Edit Booking -->
+<div class="modal fade" id="modal-form" tabindex="-1" role="dialog" aria-labelledby="modal-form-title" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+    <form class="modal-content" id="crud-form" novalidate>
+      <div class="modal-header">
+        <div>
+          <h5 class="modal-title" id="modal-form-title">Tambah Booking</h5>
+          <span class="ab-cell-sub" id="modal-form-id"></span>
+        </div>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Tutup"><span aria-hidden="true">&times;</span></button>
+      </div>
+      <div class="modal-body">
+        <div class="row">
+          <div class="form-group col-md-6">
+            <label for="f-nama">Nama Pelanggan <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="f-nama" name="nama" class="form-control" maxlength="60" required placeholder="mis. Rizky Ramadhan">
+          </div>
+          <div class="form-group col-md-6">
+            <label for="f-no_hp">No. HP <span class="req" aria-hidden="true">*</span></label>
+            <input type="tel" id="f-no_hp" name="no_hp" class="form-control" inputmode="numeric" required placeholder="081234567890" data-pattern="^[0-9]{10,13}$" data-msg="No. HP harus angka 10–13 digit.">
+          </div>
+        </div>
+        <div class="row">
+          <div class="form-group col-md-12">
+            <label for="f-email">Email</label>
+            <input type="text" id="f-email" name="email" class="form-control" maxlength="80" placeholder="nama@email.com (opsional)" data-pattern="^[^\s@]+@[^\s@]+\.[^\s@]+$" data-msg="Format email belum benar.">
+          </div>
+        </div>
+        <div class="row">
+          <div class="form-group col-md-6">
+            <label for="f-layanan_id">Layanan <span class="req" aria-hidden="true">*</span></label>
+            <select id="f-layanan_id" name="layanan_id" class="form-control" required></select>
+          </div>
+          <div class="form-group col-md-6">
+            <label for="f-stylist_id">Stylist <span class="req" aria-hidden="true">*</span></label>
+            <select id="f-stylist_id" name="stylist_id" class="form-control" required></select>
+          </div>
+        </div>
+        <div class="row">
+          <div class="form-group col-md-6">
+            <label for="f-tanggal">Tanggal <span class="req" aria-hidden="true">*</span></label>
+            <input type="date" id="f-tanggal" name="tanggal" class="form-control" required>
+          </div>
+          <div class="form-group col-md-6">
+            <label for="f-jam">Jam <span class="req" aria-hidden="true">*</span></label>
+            <input type="time" id="f-jam" name="jam" class="form-control" required>
+          </div>
+        </div>
+        <div class="row">
+          <div class="form-group col-md-12">
+            <label for="f-catatan">Catatan</label>
+            <textarea id="f-catatan" name="catatan" class="form-control" rows="2" maxlength="200" placeholder="Opsional"></textarea>
+          </div>
+        </div>
+        <p class="text-muted mb-0" style="font-size:13px">Status diubah langsung dari kolom Status di tabel. Booking baru dimulai dengan status Menunggu.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
+        <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Simpan</button>
+      </div>
+    </form>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/layout.js?v=20261205e"></script>
+<script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
+<script src="../assets/js/rules.js?v=20261205e"></script>
+<script src="js/admin.js?v=20261205e"></script>
+</body>
+</html>

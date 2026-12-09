@@ -1,0 +1,71 @@
+/*
+ * style.css — gaya tambahan frontend yang tidak praktis ditulis sebagai utility Tailwind.
+ * Warna mengikuti token DESIGN.md (lihat juga assets/js/tw-config.js).
+ */
+
+/* Daftar harga ala papan menu: garis titik-titik antara nama dan harga */
+.price-leader {
+  flex: 1 1 auto;
+  min-width: 24px;
+  border-bottom: 1px dotted #454B3F;
+  transform: translateY(-5px);
+}
+
+/* Navbar: blur latar, garis bawah muncul setelah halaman digulir */
+.site-nav {
+  background: rgba(14, 15, 12, .82);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid transparent;
+  transition: border-color .2s;
+}
+.site-nav.is-scrolled { border-bottom-color: #30352B; }
+
+/* Carousel (dibuat dengan JS sendiri, tanpa library) */
+.carousel-track {
+  display: flex;
+  transition: transform .6s cubic-bezier(.22, .61, .36, 1);
+  will-change: transform;
+}
+.carousel-track > * { flex: 0 0 100%; min-width: 100%; }
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #454B3F;
+  transition: width .3s, background-color .3s;
+}
+.dot:hover { background: #8A9083; }
+.dot.is-active { width: 28px; background: #C8F04A; }
+
+.thumb { opacity: .55; transition: opacity .2s, box-shadow .2s; }
+.thumb:hover { opacity: .85; }
+.thumb.is-active { opacity: 1; box-shadow: 0 0 0 2px #C8F04A; }
+
+.thumbs-scroll { scrollbar-width: none; }
+.thumbs-scroll::-webkit-scrollbar { display: none; }
+
+/* Modal <dialog> */
+dialog::backdrop { background: rgba(14, 15, 12, .72); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+dialog[open] { animation: dialog-in .25s ease-out; }
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(12px) scale(.98); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Kartu yang muncul setelah filter */
+.fade-in { animation: fade-in .35s ease-out both; }
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Hormati pengguna yang mematikan animasi */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

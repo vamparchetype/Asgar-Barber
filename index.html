@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asgar Barber — Salon &amp; Barbershop</title>
+  <meta name="description" content="Asgar Barber: salon dan barbershop dalam satu tempat. Lihat layanan, galeri hasil karya, dan booking jadwal online.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23C8F04A'/%3E%3Cg fill='none' stroke='%2311130F' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='12' cy='25' r='3.5'/%3E%3Ccircle cx='24' cy='25' r='3.5'/%3E%3Cpath d='M14.6 22.4 25 9M21.4 22.4 11 9'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tw-config.js?v=20261205d"></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261205d">
+</head>
+<body data-page="beranda" class="bg-base font-sans text-ink antialiased">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-lime focus:px-5 focus:py-3 focus:text-on-lime">Lewati ke konten</a>
+  <div id="site-header"></div>
+
+  <main id="main" class="overflow-x-clip pt-20">
+    <!-- 1. Hero -->
+    <section aria-labelledby="hero-title">
+      <div class="container-ab grid items-center gap-12 py-12 md:py-20 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
+        <div>
+          <p class="text-body-sm text-ink-2">Jl. Margonda Raya No. 27, Beji, Depok</p>
+          <h1 id="hero-title" class="mt-4 text-h2 sm:text-h1 xl:text-display">Asgar Barber</h1>
+          <p class="mt-6 max-w-xl text-body-lg text-ink-2">Pilih layanan dan stylist, tentukan jamnya di sini, lalu datang sesuai jadwal tanpa antre.</p>
+          <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <a href="booking.html" class="btn btn-primary">Booking jadwal</a>
+            <a href="#harga" class="link-more">Lihat daftar harga</a>
+          </div>
+          <dl class="mt-12 grid max-w-lg gap-6 border-t border-line pt-8 sm:grid-cols-3">
+            <div><dt class="text-body-sm text-ink-3">Jam buka</dt><dd class="mt-1 font-medium">Setiap hari<br>09.00–21.00</dd></div>
+            <div><dt class="text-body-sm text-ink-3">Harga layanan</dt><dd class="mt-1 font-medium">Mulai <span data-stat="harga-min">Rp 40.000</span></dd></div>
+            <div><dt class="text-body-sm text-ink-3">Stylist</dt><dd class="mt-1 font-medium"><span data-stat="stylist">4</span> orang</dd></div>
+          </dl>
+        </div>
+
+        <div class="mx-auto w-full max-w-lg lg:max-w-none">
+          <img src="assets/img/hero.jpg" alt="Barber merapikan jenggot pelanggan di Asgar Barber" class="aspect-[4/5] w-full rounded-md object-cover lg:max-h-[600px]" width="900" height="1100">
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Daftar harga (dari data Layanan yang dikelola admin) -->
+    <section id="harga" class="scroll-mt-24 border-t border-line py-16 md:py-24" aria-labelledby="harga-title">
+      <div class="container-ab">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <h2 id="harga-title" class="text-h3 sm:text-h2">Daftar harga</h2>
+          <a href="layanan.html" class="link-more">Foto layanan dan produk</a>
+        </div>
+        <!-- Diisi main.js (initLanding) -->
+        <div id="harga-list" class="mt-10 grid gap-x-16 gap-y-12 md:grid-cols-2"></div>
+        <p class="mt-10 text-body-sm text-ink-3">Klik nama layanan untuk langsung booking. Bayar di outlet: Tunai, QRIS, atau Debit.</p>
+      </div>
+    </section>
+
+    <!-- 3. Stylist (dari data Stylist yang dikelola admin) -->
+    <section class="border-t border-line py-16 md:py-24" aria-labelledby="stylist-title">
+      <div class="container-ab grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)] lg:gap-16">
+        <div>
+          <h2 id="stylist-title" class="text-h3 sm:text-h2">Stylist</h2>
+          <p class="mt-4 text-body text-ink-2">Saat booking, daftar stylist menyesuaikan kategori layanan yang kamu pilih. Setiap potongan diawali konsultasi singkat, dan alat disterilkan setiap pergantian pelanggan.</p>
+        </div>
+        <ul id="stylist-list" class="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-4"></ul>
+      </div>
+    </section>
+
+    <!-- 4. Cuplikan testimoni -->
+    <section class="border-t border-line py-16 md:py-24" aria-labelledby="testimoni-title">
+      <div class="container-ab">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <h2 id="testimoni-title" class="text-h3 sm:text-h2">Kata pelanggan</h2>
+          <a href="galeri.html" class="link-more">Galeri hasil karya</a>
+        </div>
+        <div id="testimoni-cuplikan" class="mt-10 grid gap-10 md:grid-cols-3"></div>
+      </div>
+    </section>
+
+    <!-- 5. Lokasi -->
+    <section class="pb-16 md:pb-24" aria-labelledby="lokasi-title">
+      <div class="container-ab">
+        <div class="grid items-center overflow-hidden rounded-md border border-line bg-surface lg:grid-cols-[1.1fr_1fr]">
+          <img src="assets/img/interior.jpg" alt="Interior Asgar Barber dengan kursi dan cermin" loading="lazy" class="aspect-[4/3] w-full object-cover" width="900" height="900">
+          <div class="p-6 sm:p-10 lg:p-12">
+            <h2 id="lokasi-title" class="text-h3 sm:text-h2">Lokasi</h2>
+            <p class="mt-4 text-body-lg text-ink">Jl. Margonda Raya No. 27, Beji, Depok, Jawa Barat 16424</p>
+            <dl class="mt-8 divide-y divide-line border-y border-line text-body-sm">
+              <div class="flex justify-between gap-4 py-3"><dt class="text-ink-2">Jam buka</dt><dd class="text-right font-medium">Setiap hari, 09.00–21.00</dd></div>
+              <div class="flex justify-between gap-4 py-3"><dt class="text-ink-2">Telepon</dt><dd class="text-right font-medium">0812-3456-7890</dd></div>
+              <div class="flex justify-between gap-4 py-3"><dt class="text-ink-2">Pembayaran</dt><dd class="text-right font-medium">Tunai, QRIS, Debit</dd></div>
+            </dl>
+            <a href="booking.html" class="btn btn-primary mt-8">Booking jadwal</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/data.js?v=20261205d"></script>
+  <script src="assets/js/auth.js?v=20261205d"></script>
+  <script src="assets/js/main.js?v=20261205d"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk — Asgar Barber</title>
+  <meta name="description" content="Masuk ke akun Asgar Barber sebagai pelanggan atau admin.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23C8F04A'/%3E%3Cg fill='none' stroke='%2311130F' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='12' cy='25' r='3.5'/%3E%3Ccircle cx='24' cy='25' r='3.5'/%3E%3Cpath d='M14.6 22.4 25 9M21.4 22.4 11 9'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tw-config.js?v=20261205d"></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261205d">
+</head>
+<body data-page="login" class="bg-base font-sans text-ink antialiased">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-lime focus:px-5 focus:py-3 focus:text-on-lime">Lewati ke konten</a>
+  <div id="site-header"></div>
+
+  <main id="main" class="pt-20">
+    <div class="grid min-h-[calc(100vh-80px)] lg:grid-cols-2">
+      <!-- Kiri: gambar + slogan (disembunyikan di HP) -->
+      <div class="relative hidden overflow-hidden lg:block">
+        <img src="assets/img/login.jpg" alt="Interior barbershop Asgar Barber dengan kursi kulit dan lampu hangat" class="absolute inset-0 h-full w-full object-cover" width="900" height="1200">
+        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-base via-base/80 to-transparent p-12 pt-24 xl:p-16 xl:pt-28">
+          <p class="text-body-sm text-ink-2">Asgar Barber · Jl. Margonda Raya No. 27, Depok</p>
+        </div>
+      </div>
+
+      <!-- Kanan: form -->
+      <div class="flex items-center justify-center px-5 py-12 sm:px-10">
+        <div class="w-full max-w-md">
+          <h1 class="text-h2">Masuk</h1>
+          <p class="mt-2 text-body text-ink-2">Masuk untuk booking jadwal dan memantau pesanan. Data dirimu terisi otomatis di form booking.</p>
+
+          <!-- method="post": kalau JS gagal dimuat, password tidak ikut masuk ke URL -->
+          <form id="login-form" class="mt-8 space-y-5" method="post" novalidate>
+            <div id="login-success" class="hidden items-center gap-3 rounded-sm border border-success/40 bg-success/10 px-4 py-3 text-body-sm text-success [&:not(.hidden)]:flex" role="status">
+              <i class="fa-solid fa-circle-check" aria-hidden="true"></i><span></span>
+            </div>
+            <div id="login-error" class="hidden items-center gap-3 rounded-md border border-danger/40 bg-danger/10 px-4 py-3 text-body-sm text-danger [&:not(.hidden)]:flex" role="alert">
+              <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i><span></span>
+            </div>
+
+            <div>
+              <label for="login-email" class="label">Email</label>
+              <input id="login-email" name="email" type="email" class="input" autocomplete="username" placeholder="nama@email.com" aria-describedby="login-error">
+            </div>
+
+            <div>
+              <label for="login-password" class="label">Password</label>
+              <div class="relative">
+                <input id="login-password" name="password" type="password" class="input pr-14" autocomplete="current-password" placeholder="Masukkan password" aria-describedby="login-error">
+                <button type="button" id="toggle-password" class="absolute right-2 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full text-ink-2 transition-colors hover:bg-elevated hover:text-ink" aria-label="Tampilkan password" aria-pressed="false" aria-controls="login-password">
+                  <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+
+            <label class="flex cursor-pointer items-center gap-3 text-body-sm text-ink-2">
+              <input id="remember" type="checkbox" class="h-4 w-4 cursor-pointer accent-lime">
+              Ingat saya
+            </label>
+
+            <button type="submit" class="btn btn-primary w-full">Masuk</button>
+            <p class="text-center text-body-sm text-ink-2">Belum punya akun? <a id="link-register" href="register.html" class="font-medium text-lime hover:underline">Daftar</a></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/js/data.js?v=20261205d"></script>
+  <script src="assets/js/auth.js?v=20261205d"></script>
+  <script src="assets/js/main.js?v=20261205d"></script>
+</body>
+</html>

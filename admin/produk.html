@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kelola Produk – Admin Asgar Barber</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css">
+  <link rel="stylesheet" href="css/admin.css?v=20261205e">
+  <!-- Data bersama + cek sesi: hanya role admin yang boleh masuk (FR-21) -->
+  <script src="../assets/js/data.js?v=20261205e"></script>
+  <script src="../assets/js/auth.js?v=20261205e"></script>
+  <script>AB.adminGate = AB.auth.guard('admin', '../login.html');</script>
+</head>
+<body class="hold-transition sidebar-mini layout-fixed ab-admin" data-page="produk">
+<div class="wrapper">
+  <!-- Navbar + sidebar diisi oleh js/layout.js -->
+  <div id="ab-layout-top"></div>
+
+  <div class="content-wrapper">
+    <div class="content-header">
+      <div class="container-fluid d-flex flex-wrap align-items-end justify-content-between" style="gap:16px">
+        <div>
+          <h1>Kelola Produk</h1>
+          <p class="ab-page-sub">Kelola produk perawatan dan styling beserta stoknya.</p>
+        </div>
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+          <li class="breadcrumb-item">Master Data</li>
+          <li class="breadcrumb-item active" aria-current="page">Produk</li>
+        </ol>
+      </div>
+    </div>
+
+    <section class="content">
+      <div class="container-fluid">
+        <!-- Tabel data + tombol Tambah, Edit, Hapus (FR-23) -->
+        <div class="card">
+          <div class="card-header">
+            <button type="button" class="btn btn-primary" id="btn-tambah"><i class="fas fa-plus"></i> Tambah Produk</button>
+            <div class="card-tools">
+              <div class="ab-search">
+                <i class="fas fa-search" aria-hidden="true"></i>
+                <label for="crud-search" class="sr-only">Cari produk</label>
+                <input type="search" id="crud-search" class="form-control" placeholder="Cari nama, kategori, status…" autocomplete="off">
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table table-hover">
+                <thead><tr><th scope="col">No</th><th scope="col">Produk</th><th scope="col">Kategori</th><th scope="col">Harga</th><th scope="col">Stok</th><th scope="col">Status</th><th scope="col" class="text-right">Aksi</th></tr></thead>
+                <tbody id="crud-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card-footer"><span class="ab-count" id="crud-count" aria-live="polite"></span></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="ab-layout-footer"></div>
+</div>
+
+<!-- Modal form Tambah/Edit Produk (FR-24, FR-25) -->
+<div class="modal fade" id="modal-form" tabindex="-1" role="dialog" aria-labelledby="modal-form-title" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+    <form class="modal-content" id="crud-form" novalidate>
+      <div class="modal-header">
+        <div>
+          <h5 class="modal-title" id="modal-form-title">Tambah Produk</h5>
+          <span class="ab-cell-sub" id="modal-form-id"></span>
+        </div>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Tutup"><span aria-hidden="true">&times;</span></button>
+      </div>
+      <div class="modal-body">
+        <div class="row">
+          <div class="form-group col-md-8">
+            <label for="f-nama">Nama Produk <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="f-nama" name="nama" class="form-control" maxlength="60" required placeholder="mis. Pomade Water Based">
+          </div>
+          <div class="form-group col-md-4">
+            <label for="f-kategori">Kategori <span class="req" aria-hidden="true">*</span></label>
+            <select id="f-kategori" name="kategori" class="form-control" required><option>Perawatan Rambut</option><option>Styling</option><option>Grooming</option></select>
+          </div>
+        </div>
+        <div class="row">
+          <div class="form-group col-md-4">
+            <label for="f-harga">Harga (Rp) <span class="req" aria-hidden="true">*</span></label>
+            <input type="number" id="f-harga" name="harga" class="form-control" min="0" step="1000" required placeholder="85000">
+          </div>
+          <div class="form-group col-md-4">
+            <label for="f-stok">Stok (pcs) <span class="req" aria-hidden="true">*</span></label>
+            <input type="number" id="f-stok" name="stok" class="form-control" min="0" step="1" data-integer required placeholder="20">
+          </div>
+          <div class="form-group col-md-4">
+            <label for="f-status">Status <span class="req" aria-hidden="true">*</span></label>
+            <select id="f-status" name="status" class="form-control" required><option>Aktif</option><option>Nonaktif</option></select>
+          </div>
+        </div>
+        <div class="row">
+          <div class="form-group col-md-8">
+            <label for="f-gambar">Gambar</label>
+            <input type="text" id="f-gambar" name="gambar" class="form-control" placeholder="assets/img/prd-pomade.jpg" data-preview>
+            <small class="form-text">Path relatif dari folder situs (mis. assets/img/prd-pomade.jpg) atau URL gambar.</small>
+          </div>
+          <div class="form-group col-md-4">
+            <span class="d-block mb-2" style="font-size:14px;font-weight:500">Pratinjau</span>
+            <img id="img-preview" class="ab-img-preview" alt="Pratinjau gambar">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="f-deskripsi">Deskripsi</label>
+          <textarea id="f-deskripsi" name="deskripsi" class="form-control" maxlength="200" rows="3" placeholder="Deskripsi singkat, maksimal 200 karakter"></textarea>
+          <small class="form-text" data-counter-for="deskripsi">0/200 karakter</small>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
+        <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Simpan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/layout.js?v=20261205e"></script>
+<script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
+<script src="js/admin.js?v=20261205e"></script>
+</body>
+</html>
