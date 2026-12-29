@@ -1,4 +1,4 @@
-=/*
+/*
  * style.css — gaya tambahan frontend yang tidak praktis ditulis sebagai utility Tailwind.
  * Warna mengikuti token DESIGN.md (lihat juga assets/js/tw-config.js).
  */
@@ -26,6 +26,7 @@
   display: flex;
   transition: transform .6s cubic-bezier(.22, .61, .36, 1);
   will-change: transform;
+  touch-action: pan-y; /* geser ke samping ditangani main.js, scroll ke bawah tetap milik browser */
 }
 .carousel-track > * { flex: 0 0 100%; min-width: 100%; }
 

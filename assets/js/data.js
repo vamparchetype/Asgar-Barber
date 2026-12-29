@@ -170,8 +170,13 @@ const AB = (function () {
   function nextId(name) {
     const fmt = ID_FORMAT[name];
     if (!fmt) throw new Error('Entitas tanpa format ID: ' + name);
-    const max = all(name).reduce(function (m, x) {
-      const n = parseInt(String(x.id || '').replace(fmt[0], ''), 10);
+    // Id yang masih dirujuk (mis. transaksi.booking_id) ikut dihitung, supaya id data yang sudah dihapus tidak dipakai lagi.
+    const ids = all(name).map(function (x) { return x.id; });
+    ['booking', 'pesanan', 'transaksi'].forEach(function (t) {
+      all(t).forEach(function (x) { ids.push(x[name + '_id']); });
+    });
+    const max = ids.reduce(function (m, id) {
+      const n = parseInt(String(id || '').replace(fmt[0], ''), 10);
       return isNaN(n) ? m : Math.max(m, n);
     }, 0);
     return fmt[0] + String(max + 1).padStart(fmt[1], '0');

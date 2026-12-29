@@ -74,6 +74,12 @@
     return AB.formatTanggal(ymd, { day: 'numeric', month: 'short', year: 'numeric' });
   }
 
+  // Tanggal lokal dari waktu ISO (tersimpan dalam UTC).
+  function tanggalWaktu(iso) {
+    const d = new Date(iso);
+    return isNaN(d) ? '-' : d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+
   // Toast AdminLTE (FR-27). type: success | danger | info
   const TOAST_ICON = { success: 'fas fa-check-circle', danger: 'fas fa-trash-alt', info: 'fas fa-info-circle' };
   function toast(type, title, body) {
@@ -813,7 +819,7 @@
           '<td><span class="ab-cell-strong">' + hl(p.nama, q) + '</span><span class="ab-cell-sub">' + esc(p.no_hp) + '</span></td>' +
           '<td><span class="ab-cell-strong">' + hl(p.nama_produk, q) + '</span><span class="ab-cell-sub">' + esc(p.jumlah) + ' × ' + esc(AB.rupiah(p.harga_satuan)) + '</span></td>' +
           '<td class="ab-cell-strong">' + esc(AB.rupiah(p.total)) + '</td>' +
-          '<td>' + esc(tanggalPendek(String(p.dibuat_pada || '').slice(0, 10))) + '</td>' +
+          '<td>' + esc(tanggalWaktu(p.dibuat_pada)) + '</td>' +
           '<td><label class="sr-only" for="ps-' + esc(p.id) + '">Status ' + esc(p.id) + '</label>' +
           '<select id="ps-' + esc(p.id) + '" class="form-control ab-status-select badge-' + slug(p.status) + '" data-pesanan="' + esc(p.id) + '">' + options + '</select></td>';
       },

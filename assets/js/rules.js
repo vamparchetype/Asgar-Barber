@@ -128,11 +128,12 @@ var ABRules = (function () {
     return tabrakan(mulai, input, bookingStylist(input, bookings, exceptId), layanan);
   }
 
-  // Jam mulai yang masih kosong (09:00, 09:30, ... 20:30) untuk stylist, tanggal, dan layanan input.
+  // Jam mulai yang masih kosong (09:00, 09:30, ...) dan selesai sebelum tutup, untuk stylist, tanggal, dan layanan input.
   function jamKosong(input, bookings, layanan, exceptId) {
     const list = bookingStylist(input, bookings, exceptId);
     const hasil = [];
-    for (let m = toMenit(JAM_BUKA); m < toMenit(JAM_TUTUP); m += LANGKAH_SLOT) {
+    const akhir = toMenit(JAM_TUTUP) - durasiLayanan(input.layanan_id, layanan);
+    for (let m = toMenit(JAM_BUKA); m <= akhir; m += LANGKAH_SLOT) {
       if (!tabrakan(m, input, list, layanan)) hasil.push(dariMenit(m));
     }
     return hasil;
@@ -156,6 +157,32 @@ var ABRules = (function () {
       .sort();
     if (!saran.length) return terisi + ' Tidak ada jam kosong lagi, pilih tanggal atau stylist lain.';
     return terisi + ' Jam kosong terdekat: ' + saran.map(jamTampil).join(', ') + '.';
+  }
+
+  // Dua aturan berikut hanya untuk form booking di situs; admin boleh membuat pengecualian.
+  const HARI = ['minggu', 'senin', 'selasa', 'rabu', 'kamis', 'jumat', 'sabtu'];
+
+  // '' kalau stylist masuk di tanggal itu. hari_kerja teks bebas: "Senin–Jumat" (rentang) atau "Senin, Rabu" (daftar).
+  // Teks tanpa nama hari (mis. "Setiap hari") tidak membatasi.
+  function liburError(stylist, tanggal) {
+    if (!stylist) return '';
+    const hari = new Date(tanggal + 'T00:00').getDay();
+    const bagian = lower(stylist.hari_kerja).replace(/['’]/g, '').split(/,|&|\bdan\b/).map(function (t) {
+      return (t.match(new RegExp(HARI.join('|'), 'g')) || []).map(function (h) { return HARI.indexOf(h); });
+    }).filter(function (b) { return b.length; });
+    const masuk = !bagian.length || bagian.some(function (b) {
+      return (hari - b[0] + 7) % 7 <= (b[b.length - 1] - b[0] + 7) % 7;
+    });
+    return masuk ? '' : stylist.nama + ' libur hari ' + HARI[hari].charAt(0).toUpperCase() + HARI[hari].slice(1) +
+      '. Jadwal kerja: ' + stylist.hari_kerja + '.';
+  }
+
+  // '' kalau layanan yang dimulai pada jam itu selesai sebelum tutup.
+  function lewatTutupError(jam, layananId, layanan) {
+    const durasi = durasiLayanan(layananId, layanan);
+    const batas = toMenit(JAM_TUTUP) - durasi;
+    return toMenit(jam) <= batas ? '' : 'Layanan ini ' + durasi + ' menit dan kami tutup ' + jamTampil(JAM_TUTUP) +
+      ', jadi paling lambat mulai ' + jamTampil(dariMenit(batas)) + '.';
   }
 
   // Booking dari admin: jam di dalam jam operasional (tanggal lampau boleh) dan tidak bentrok.
@@ -276,6 +303,8 @@ var ABRules = (function () {
     jadwalBentrok: jadwalBentrok,
     jamKosong: jamKosong,
     jadwalError: jadwalError,
+    liburError: liburError,
+    lewatTutupError: lewatTutupError,
     jamTampil: jamTampil,
     toMenit: toMenit,
     dariMenit: dariMenit,

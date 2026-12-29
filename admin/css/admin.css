@@ -314,6 +314,9 @@ body.ab-admin .table .ab-empty td { text-align: center; color: var(--ab-text-3);
 .ab-thumb { width: 44px; height: 44px; border-radius: 12px; object-fit: cover; background: var(--ab-bg-elevated); flex: none; }
 .ab-cell-media { display: flex; align-items: center; gap: 12px; min-width: 200px; }
 .ab-actions { white-space: nowrap; }
+/* Kolom Aksi menempel di kanan, supaya Edit/Hapus selalu terlihat saat tabel lebih lebar dari layar */
+body.ab-admin .table thead th.text-right:last-child, body.ab-admin .table td.ab-actions { position: sticky; right: 0; z-index: 1; }
+body.ab-admin .table td.ab-actions { background: var(--ab-bg-surface); }
 .ab-actions .btn + .btn { margin-left: 6px; }
 .ab-count { color: var(--ab-text-2); font-size: 14px; }
 .ab-count b { color: var(--ab-text); font-weight: 600; }
@@ -445,6 +448,11 @@ body.ab-admin .main-footer {
   body.ab-admin .card-header .card-tools { margin-left: 0; width: 100%; }
   .ab-search { min-width: 0; flex: 1; }
   .ab-user-chip .ab-user-name { display: none; }
+}
+/* Layar sentuh: Safari iPhone/iPad memperbesar halaman kalau huruf isian di bawah 16px */
+@media (pointer: coarse) {
+  body.ab-admin .form-control { font-size: 16px; }
+  body.ab-admin select.ab-status-select { font-size: 16px; min-width: 168px; }
 }
 
 /* Halaman disembunyikan sampai data dimuat dan role admin dicek (AB.auth.guard). */

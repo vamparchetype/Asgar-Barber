@@ -73,12 +73,12 @@
       '<nav class="site-nav fixed inset-x-0 top-0 z-50" aria-label="Navigasi utama">' +
         '<div class="container-ab flex h-20 items-center justify-between gap-6">' +
           LOGO_HTML +
-          '<div class="hidden items-center gap-8 md:flex">' + navItems.map((n) => link(n, false)).join('') + '</div>' +
-          '<div class="hidden items-center gap-3 md:flex">' + authArea(false) + '</div>' +
-          '<button type="button" id="nav-toggle" class="btn-icon md:hidden" aria-controls="mobile-menu" aria-expanded="false" aria-label="Buka menu">' +
+          '<div class="hidden items-center gap-8 lg:flex">' + navItems.map((n) => link(n, false)).join('') + '</div>' +
+          '<div class="hidden items-center gap-3 lg:flex">' + authArea(false) + '</div>' +
+          '<button type="button" id="nav-toggle" class="btn-icon lg:hidden" aria-controls="mobile-menu" aria-expanded="false" aria-label="Buka menu">' +
             '<i class="fa-solid fa-bars" aria-hidden="true"></i></button>' +
         '</div>' +
-        '<div id="mobile-menu" class="hidden border-t border-line bg-base md:hidden">' +
+        '<div id="mobile-menu" class="hidden max-h-[calc(100dvh-80px)] overflow-y-auto border-t border-line bg-base lg:hidden">' +
           '<div class="container-ab flex flex-col gap-1 py-4">' +
             navItems.map((n) => link(n, true)).join('') +
             '<div class="mt-3 flex flex-col gap-3 border-t border-line pt-4">' + authArea(true) + '</div>' +
@@ -100,7 +100,7 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !menu.classList.contains('hidden')) { setMenu(false); toggle.focus(); }
     });
-    window.addEventListener('resize', () => { if (window.innerWidth >= 768) setMenu(false); });
+    window.addEventListener('resize', () => { if (window.innerWidth >= 1024) setMenu(false); });
 
     $$('[data-logout]', host).forEach((b) => b.addEventListener('click', () => AB.auth.logout('index.html')));
 
@@ -204,9 +204,10 @@
     dots.forEach((d) => d.addEventListener('click', () => go(Number(d.dataset.dot))));
 
     // Berhenti saat kursor di atas carousel atau saat fokus keyboard ada di dalamnya.
-    root.addEventListener('mouseenter', () => { hover = true; updateState(); });
-    root.addEventListener('mouseleave', () => { hover = false; updateState(); });
-    root.addEventListener('focusin', () => { focusInside = true; updateState(); });
+    // Sentuhan jari tidak dihitung, supaya slide tetap jalan setelah tombol ditekan di HP.
+    root.addEventListener('pointerenter', (e) => { hover = e.pointerType === 'mouse'; updateState(); });
+    root.addEventListener('pointerleave', () => { hover = false; updateState(); });
+    root.addEventListener('focusin', (e) => { focusInside = e.target.matches(':focus-visible'); updateState(); });
     root.addEventListener('focusout', (e) => {
       if (!root.contains(e.relatedTarget)) { focusInside = false; updateState(); }
     });
@@ -532,7 +533,10 @@
     function updateJamHint() {
       if (!jamHint) return;
       const base = 'Jam operasional 09.00–21.00.';
-      if (!f.stylist.value || !f.tanggal.value) { jamHint.textContent = base; return; }
+      if (!f.stylist.value || !f.tanggal.value || R.liburError(AB.find('stylist', f.stylist.value), f.tanggal.value)) {
+        jamHint.textContent = base;
+        return;
+      }
       const layanan = AB.all('layanan');
       const terisi = AB.all('booking')
         .filter((b) => b.stylist_id === f.stylist.value && b.tanggal === f.tanggal.value && b.status !== 'Dibatalkan')
@@ -569,7 +573,7 @@
       const q = new URLSearchParams(window.location.search);
       const id = q.get('layanan');
       if (id && layanan.some((l) => l.id === id)) f.layanan.value = id;
-      if (q.get('promo')) f.catatan.value = 'Promo: Paket Potong + Creambath (diskon 20%)';
+      if (q.get('promo')) f.catatan.value = 'Promo: Paket Potong + Creambath (diskon 20%, dipotong di kasir)';
     }
 
     // FR-10: isi otomatis dari sesi pelanggan
@@ -619,7 +623,8 @@
           return v ? '' : 'Pilih stylist terlebih dahulu.';
         case 'tanggal':
           if (!v) return 'Tanggal wajib diisi.';
-          return v < AB.today() ? 'Tanggal tidak boleh di masa lalu.' : '';
+          if (v < AB.today()) return 'Tanggal tidak boleh di masa lalu.';
+          return R.liburError(AB.find('stylist', f.stylist.value), v);
         case 'jam': {
           if (!v) return 'Jam wajib diisi.';
           if (v < JAM_BUKA || v >= JAM_TUTUP) return 'Pilih jam di dalam jam operasional 09.00–21.00.';
@@ -631,7 +636,8 @@
           }
           // Stylist tidak boleh dibooking dua kali di jam yang bertabrakan (durasi layanan dihitung).
           if (!f.layanan.value || !f.stylist.value || !f.tanggal.value) return '';
-          return R.jadwalError(jadwalInput(), AB.all('booking'), AB.all('layanan'), { setelah: setelah });
+          return R.lewatTutupError(v, f.layanan.value, AB.all('layanan')) ||
+            R.jadwalError(jadwalInput(), AB.all('booking'), AB.all('layanan'), { setelah: setelah });
         }
         default:
           return '';
@@ -655,6 +661,7 @@
         if (touched.has(name)) validate(name);
         // Ganti layanan/stylist/tanggal bisa membuat jam yang sudah dipilih jadi bentrok (atau aman).
         if (['layanan', 'stylist', 'tanggal'].includes(name)) {
+          if (touched.has('tanggal')) validate('tanggal');
           if (touched.has('jam')) validate('jam');
           updateJamHint();
         }
@@ -1100,6 +1107,12 @@
   }
 
   /* --------------------------------------------------------------- */
+  // Gambar kosong atau gagal dimuat → gambar pengganti. Event error tidak bubble, jadi dipasang di fase capture.
+  document.addEventListener('error', (e) => {
+    const img = e.target;
+    if (img.tagName === 'IMG' && !img.src.endsWith('/placeholder.svg')) img.src = 'assets/img/placeholder.svg';
+  }, true);
+
   // Jalan setelah data localStorage siap (AB.ready). Kalau browser memblokir
   // penyimpanan, data.js sudah mengganti halaman dengan pesan error.
   AB.ready.then(() => {
