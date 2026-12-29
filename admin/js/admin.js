@@ -947,11 +947,10 @@
     const transaksi = AB.all('transaksi');
 
     // 4 kotak statistik
-    const bookingHariIni = booking.filter(function (b) { return b.tanggal === today && b.status !== 'Dibatalkan'; });
     const pendapatanBulan = transaksi
       .filter(function (t) { return t.status === 'Lunas' && String(t.tanggal).slice(0, 7) === bulanIni; })
       .reduce(function (s, t) { return s + (Number(t.total) || 0); }, 0);
-    document.getElementById('stat-booking').textContent = bookingHariIni.length;
+    document.getElementById('stat-booking').textContent = ABRules.bookingMasuk(booking, new Date()).length;
     document.getElementById('stat-pendapatan').textContent = AB.rupiah(pendapatanBulan);
     document.getElementById('stat-pelanggan').textContent = AB.all('pelanggan').length;
     document.getElementById('stat-layanan').textContent = AB.activeLayanan().length;
@@ -970,7 +969,8 @@
     }).join('') : '<tr class="ab-empty"><td colspan="5">Belum ada booking</td></tr>';
 
     // Jadwal hari ini (kolom kanan)
-    const jadwal = bookingHariIni.slice().sort(function (a, b) { return a.jam.localeCompare(b.jam); });
+    const jadwal = booking.filter(function (b) { return b.tanggal === today && b.status !== 'Dibatalkan'; })
+      .sort(function (a, b) { return a.jam.localeCompare(b.jam); });
     document.getElementById('jadwal-count').textContent = jadwal.length + ' booking';
     document.getElementById('jadwal-list').innerHTML = jadwal.length ? jadwal.map(function (b) {
       return '<li>' +

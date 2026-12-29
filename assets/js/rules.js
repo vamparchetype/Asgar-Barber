@@ -167,6 +167,13 @@ var ABRules = (function () {
     return bentrok ? { jam: bentrok } : {};
   }
 
+  // Booking yang dibuat pada hari `now` (waktu lokal; dibuat_pada tersimpan dalam UTC), kecuali yang Dibatalkan.
+  function bookingMasuk(bookings, now) {
+    return (bookings || []).filter(function (b) {
+      return b.status !== 'Dibatalkan' && new Date(b.dibuat_pada).toDateString() === now.toDateString();
+    });
+  }
+
   /* ---------- Booking Saya ---------- */
   // Booking/pesanan milik akun yang login (dicocokkan lewat email, huruf besar/kecil diabaikan).
   function milikAkun(list, email) {
@@ -265,6 +272,7 @@ var ABRules = (function () {
     pelangganLink: pelangganLink,
     pelangganErrors: pelangganErrors,
     bookingAdminErrors: bookingAdminErrors,
+    bookingMasuk: bookingMasuk,
     jadwalBentrok: jadwalBentrok,
     jamKosong: jamKosong,
     jadwalError: jadwalError,
